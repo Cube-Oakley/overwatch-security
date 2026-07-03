@@ -12,8 +12,9 @@ services:
       - OVERWATCH_DB=/data/overwatch.db
       - TZ=${TZ:-UTC}
     volumes:
-      # Everything stateful (config, recordings, db) lives here. Point the left
-      # side at any host path with room for recordings, e.g. /mnt/storage:/data
-      - ./data:/data
+      # Everything stateful (config, recordings, db) lives here. Defaults to
+      # ./data; set OVERWATCH_DATA in .env to point at a bigger disk, e.g.
+      # OVERWATCH_DATA=/mnt/storage
+      - "${OVERWATCH_DATA:-./data}:/data"
     # Cameras are reached over the LAN; no special network mode required.
     # On Windows + Docker Desktop, this works as-is via WSL2.

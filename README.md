@@ -135,7 +135,7 @@ If that fails too, it's a network/credential problem, not Overwatch.
 
 **No clips ever record.** Check `docker logs overwatch` for ffmpeg errors. Common
 causes: ffmpeg missing (shouldn't happen — it's in the image), disk full on `./data`,
-or sensitivity set so low nothing triggers. Lower `detection.sensitivity` to 0.005
+or confidence set so high nothing triggers. Lower `detection.confidence` to 0.1
 and walk in front of a camera.
 
 **Stream is choppy on Windows.** WSL2 networking can stutter. Bump `stream.max_width`
