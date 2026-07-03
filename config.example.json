@@ -1,0 +1,66 @@
+{
+  "cameras": [
+    {
+      "id": "cam1",
+      "name": "Front Door",
+      "url": "rtsp://username:password@camera-ip:554/h264Stream",
+      "enabled": true,
+      "ignore_zones": [],
+      "classes": [
+        "person",
+        "bicycle",
+        "car",
+        "motorcycle",
+        "bus",
+        "truck",
+        "cat",
+        "dog"
+      ]
+    },
+    {
+      "id": "cam2",
+      "name": "Driveway",
+      "url": "rtsp://username:password@camera-ip:554/h264Stream",
+      "enabled": true,
+      "ignore_zones": [],
+      "classes": [
+        "person",
+        "bicycle",
+        "motorcycle",
+        "bus",
+        "truck",
+        "cat",
+        "dog"
+      ]
+    }
+  ],
+  "detection": {
+    "enabled": true,
+    "classes": [
+      "person",
+      "bicycle",
+      "car",
+      "motorcycle",
+      "bus",
+      "truck",
+      "cat",
+      "dog"
+    ],
+    "confidence": 0.35,
+    "interval_frames": 6,
+    "imgsz": 480,
+    "cooldown_seconds": 8,
+    "pre_roll_seconds": 3,
+    "post_roll_seconds": 5
+  },
+  "recording": {
+    "max_clip_seconds": 120,
+    "retention_days": 14,
+    "fps": 15,
+    "container": "mp4"
+  },
+  "stream": {
+    "jpeg_quality": 75,
+    "max_width": 960
+  }
+}

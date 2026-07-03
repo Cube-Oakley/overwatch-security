@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>OVERWATCH</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="eye" aria-hidden="true">
+        <div class="eye-core"></div>
+        <div class="eye-scan"></div>
+      </div>
+      <div class="brand-text">
+        <h1>OVERWATCH</h1>
+        <p class="tag">SURVEILLANCE / ACTIVE</p>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-view="live">LIVE</button>
+      <button class="tab" data-view="recordings">RECORDINGS</button>
+    </nav>
+    <div class="sysinfo">
+      <span id="clock" class="clock">--:--:--</span>
+      <span id="status-pill" class="pill"><span class="dot"></span><span class="label">CONNECTING</span></span>
+      <button id="open-settings" class="settings-btn" aria-label="Settings" title="Settings"></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-live" class="view active">
+      <div id="grid" class="grid"></div>
+    </section>
+
+    <section id="view-recordings" class="view">
+      <div class="rec-toolbar">
+        <div class="rec-toolbar-row">
+          <h2>EVENTS <span id="rec-count" class="rec-count"></span></h2>
+          <div class="rec-presets" role="tablist">
+            <button class="preset" data-preset="1h">1H</button>
+            <button class="preset" data-preset="24h">24H</button>
+            <button class="preset" data-preset="7d">7D</button>
+            <button class="preset active" data-preset="all">ALL</button>
+            <button class="preset" data-preset="custom">CUSTOM</button>
+          </div>
+        </div>
+        <div class="rec-filters">
+          <label class="filt">
+            <span>CAMERA</span>
+            <select id="rec-camera-filter"><option value="">All</option></select>
+          </label>
+          <label class="filt">
+            <span>EVENT</span>
+            <select id="rec-trigger-filter"><option value="">All</option></select>
+          </label>
+          <label class="filt range" id="rec-range" hidden>
+            <span>FROM</span>
+            <input type="datetime-local" id="rec-after" />
+            <span>TO</span>
+            <input type="datetime-local" id="rec-before" />
+          </label>
+          <button id="rec-clear" class="btn">CLEAR</button>
+          <button id="rec-refresh" class="btn">REFRESH</button>
+        </div>
+      </div>
+      <div id="rec-bulkbar" class="rec-bulkbar" hidden>
+        <span id="rec-selected-count">0 selected</span>
+        <button id="rec-select-all" class="btn">SELECT ALL</button>
+        <button id="rec-clear-sel" class="btn">CLEAR</button>
+        <button id="rec-del-selected" class="btn danger">DELETE SELECTED</button>
+      </div>
+      <div id="rec-list" class="rec-list"></div>
+    </section>
+  </main>
+
+  <div id="player" class="player hidden">
+    <div class="player-panel">
+      <button class="player-close" id="player-close" aria-label="Close">&times;</button>
+      <video id="player-video" controls autoplay></video>
+      <div class="player-meta" id="player-meta"></div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="editor hidden">
+    <div class="editor-panel settings-panel">
+      <header class="editor-head">
+        <h2>SETTINGS</h2>
+        <button class="editor-close" id="settings-close" aria-label="Close">&times;</button>
+      </header>
+      <div class="settings-body">
+        <section>
+          <h3>STORAGE / RETENTION</h3>
+          <label class="row">
+            <span>Auto-delete old recordings</span>
+            <input type="checkbox" id="settings-retention-enabled" />
+          </label>
+          <label class="row">
+            <span>Keep recordings for</span>
+            <span class="row-right">
+              <input type="number" id="settings-retention-days" min="1" max="3650" step="1" />
+              <span class="unit">days</span>
+            </span>
+          </label>
+          <p class="editor-hint">Retention sweep runs hourly. Disabling keeps recordings forever (until disk fills).</p>
+          <div class="editor-actions">
+            <button id="settings-prune-now" class="btn">PRUNE NOW</button>
+          </div>
+        </section>
+      </div>
+      <div class="editor-footer">
+        <button class="btn primary" id="settings-save">SAVE</button>
+        <button class="btn" id="settings-cancel">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="editor" class="editor hidden">
+    <div class="editor-panel">
+      <header class="editor-head">
+        <h2 id="editor-title">CONFIGURE</h2>
+        <button class="editor-close" id="editor-close" aria-label="Close">&times;</button>
+      </header>
+      <div class="editor-body">
+        <div class="editor-canvas-wrap">
+          <img id="editor-snapshot" alt="snapshot" />
+          <canvas id="editor-canvas"></canvas>
+          <div class="editor-canvas-help">
+            CLICK to add points  ·  DOUBLECLICK or ENTER to close polygon  ·  RIGHTCLICK a point to remove it
+          </div>
+        </div>
+        <aside class="editor-side">
+          <section>
+            <h3>DETECT CLASSES</h3>
+            <div id="editor-classes" class="classes-grid"></div>
+          </section>
+          <section>
+            <h3>IGNORE ZONES</h3>
+            <div id="editor-zones" class="zones-list"></div>
+            <div class="editor-actions">
+              <button class="btn" id="editor-new-zone">+ NEW ZONE</button>
+              <button class="btn" id="editor-clear-zones">CLEAR ALL</button>
+            </div>
+            <p class="editor-hint">Zones are areas the detector ignores. Use this to mask parked cars, swaying trees, etc.</p>
+          </section>
+          <div class="editor-footer">
+            <button class="btn primary" id="editor-save">SAVE</button>
+            <button class="btn" id="editor-cancel">CANCEL</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

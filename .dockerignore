@@ -1,0 +1,10 @@
+data/
+.git/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+.idea/
+.vscode/
+node_modules/
